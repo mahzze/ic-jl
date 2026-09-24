@@ -108,32 +108,17 @@ def main():
     dists_jl = dists_jl[non_zero]
     dists_jl_sparse = dists_jl_sparse[non_zero]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 6))
+    plt.figure(figsize=(16, 6))
 
-    # (Tempo vs Acuracia) 
-    labels = ['Original', 'JL (Densa)', 'JL (Esparsa)']
-    times = [time_pred_orig, time_pred_jl, time_pred_jl_sparse]
-    accs = [acc_orig, acc_jl, acc_jl_sparse]
-
-    bars = ax1.bar(labels, times, color=['#4C72B0', '#55A868', '#C44E52'], alpha=0.8)
-    ax1.set_ylabel('Tempo de Predição (segundos)')
-    ax1.set_title('Comparação de Tempo de Inferência')
-    
-    for i, bar in enumerate(bars):
-        yval = bar.get_height()
-        ax1.text(bar.get_x() + bar.get_width()/2, yval + (max(times)*0.02), 
-                 f'Acc: {accs[i]*100:.1f}%', ha='center', fontweight='bold')
-
-    ax2.scatter(dists_orig, dists_jl, alpha=0.3, s=15, color='#55A868', label='JL Densa')
-    ax2.scatter(dists_orig, dists_jl_sparse, alpha=0.3, s=15, color='#C44E52', marker='x', label='JL Esparsa')
+    plt.scatter(dists_orig, dists_jl_sparse, alpha=0.3, s=15, color='#C44E52', marker='x', label='JL')
     
     max_val = max(dists_orig)
-    ax2.plot([0, max_val], [0, max_val], 'k--', lw=2, label='Preservação Perfeita (y=x)')
+    plt.plot([0, max_val], [0, max_val], 'k--', lw=2, label='Preservação Perfeita (y=x)')
     
-    ax2.set_xlabel('Distância Euclidiana no Espaço Original')
-    ax2.set_ylabel('Distância Euclidiana no Espaço Projetado')
-    ax2.set_title('Conservação da Distância Par a Par')
-    ax2.legend()
+    plt.set_xlabel('Distância Euclidiana no Espaço Original')
+    plt.set_ylabel('Distância Euclidiana no Espaço Projetado')
+    plt.set_title('Conservação da Distância Par a Par')
+    plt.legend()
 
     arquivo_png = 'jl_knn_01.png'
     plt.savefig(arquivo_png, dpi=300, bbox_inches='tight')

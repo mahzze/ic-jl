@@ -59,11 +59,11 @@ def main():
     
     plt.scatter(sim_orig, sim_jl, alpha=0.1, s=5, color='#55A868')
     
-    plt.plot([0, 1], [0, 1], 'k--', lw=2, label='Preservação Perfeita de Ângulo (y=x)')
+    plt.plot([0, 1], [0, 1], 'k--', lw=2, label='Preservação Perfeita (y=x)')
     
-    plt.xlabel(f'Similaridade de Cosseno Original ({n_features}D)')
-    plt.ylabel(f'Similaridade de Cosseno Projetada ({min_dim}D)')
-    plt.title('Lema JL: Preservação de Ângulos (Matriz Esparsa)')
+    plt.xlabel(f'Cosseno Original ({n_features}D)')
+    plt.ylabel(f'Cosseno Projetado ({min_dim}D)')
+    plt.title('Lema JL: Preservação de Ângulos')
     plt.legend()
     plt.grid(True, linestyle=':', alpha=0.6)
     
